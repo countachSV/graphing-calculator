@@ -4,8 +4,8 @@ body{
     background: #0d0f12;
     font-family: Arial, Helvetica, sans-serif;
     color: #e9ecf1;
-    display: flex; 
-    justify-content: cecnter;
+    display: flex;
+    justify-content: center;
 }
 
 .casing{
@@ -13,11 +13,11 @@ body{
     max-width: 100%;
     background: #24272c;
     border: 1px solid #3a3f47;
-    padding: 12px 14 10px;
+    padding: 12px 14px 10px;
 }
 
 .brand{
-    display: felx;
+    display: flex;
     align-items: baseline;
     gap: 10px;
     padding: 0 2px 8px;
@@ -26,43 +26,30 @@ body{
     color: #9ba2ab;
 }
 
-.brand .model { color: #f2f4f7;
-                font-size: 13px;
-                letter-spacing: 2px;
-            }
+.brand .model{ color: #f2f4f7; font-size: 13px; letter-spacing: 2px; }
+.brand .series{ margin-left: auto; font-size: 9px; letter-spacing: 2px; color: #767d87; }
+.screen-frame{ background: #14161a; border: 1px solid #454b54; padding: 9px; }
 
-.brand .series { 
-    margin-left: auto;
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #767d87;
-}
-
-.screen-frame {
-    background: #14161a;
-    border: 1px solid #454b54;
-    padding: 9px;
-}
 .screen{
     background: #f8fafc;
     height: 302px;
     display: flex;
     flex-direction: column;
     color: #14181d;
-    overflow:hidden;
+    overflow: hidden;
 }
 
 .screen-top{
     background: #0f3a6d;
     color: #eaf2ff;
     font-size: 11px;
-    letter-spacing: 2px; 
+    letter-spacing: 2px;
     padding: 4px 9px;
     display: flex;
     justify-content: space-between;
 }
 
-.screen-body{ flex: 1; position: relative; overflow: hidden;font-size: 13px }
+.screen-body{ flex: 1; position: relative; overflow: hidden; font-size: 13px; }
 
 .screen-soft{
     display: grid;
@@ -81,15 +68,7 @@ body{
     overflow: hidden;
     text-overflow: ellipsis;
 }
-
 .softkeys{ display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 8px 0 9px; }
-.softkeys{
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 5px;
-    margin: 8px 0 9px;
-}
-
 .key{
     background: #343940;
     color: #e9ecf1;
@@ -103,18 +82,16 @@ body{
     line-height: 1.1;
 }
 
-.key small{ display: block;  font-size: 8px;  color:  #9aa2ad; letter-spacing: 1px }
-.key:hover{background: #3e444c; font-size: 11px; color:  #b9c2cd; }
-.softkeys .key{ background: #2b3037;  font-size: 11px; color: #b9c2cd; }
-.keypad{ display: flex; flex-direction: column; gap: 6px;}
-.rows-sys, .row-fn {display: grid; gap: 6px; }
-.row-sys { grid-template-columns: repeat(6, 1fr);}
-.row-fn { grid-template-columns: repeat(5, 1fr);}
-.row-bottom{ display: flex; gap: 14px;
-    align-items: flex-start; }
-.numpad{  display: grid; 
-grid-template-columns: repeat(4, 1fr);
-gap: 6px; flex: 1;}
-.sidepad{ width: 176px; display: flex; flex-direction: column; gap: 6px}
+.key small{ display: block; font-size: 8px; color: #9aa2ad; letter-spacing: 1px; }
+.key:hover{ background: #3e444c; }
+.key.on{ background: #5b6674; }
+.softkeys .key{ background: #2b3037; font-size: 11px; color: #b9c2cd; }
+.keypad{ display: flex; flex-direction: column; gap: 6px; }
+.row-sys, .row-fn{ display: grid; gap: 6px; }
+.row-sys{ grid-template-columns: repeat(6, 1fr); }
+.row-fn{ grid-template-columns: repeat(5, 1fr); }
+.row-bottom{ display: flex; gap: 14px; align-items: flex-start; }
+.numpad{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; flex: 1; }
+.sidepad{ width: 176px; display: flex; flex-direction: column; gap: 6px; }
 .arrows{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.arrows .blank {background: transparent; border: none; cursor: default;}
+.arrows .blank{ background: transparent; border: none; cursor: default; }
