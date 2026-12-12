@@ -120,3 +120,31 @@ margin-top: auto; min-height: 22px;}
 .caret{display: inline-block;  width: 1px; height: 15px; background: #14181d; animation: blink   1.1s steps(1) infinite; vertical-align: -3px}
 @keyframes blink {50% {opacity: 0;}}
 canvas.screen-canvas{ display: block; width: 100%; height: 100%; }
+.grid2 {display: grid; grid-template-columns: 1.1fr 1fr; height: 100%;}
+.grid2>div{overflow: hidden;}
+.pane{ padding: 5px 8px;}
+.pane+.pane{border-left: 1px solid #dbe2ea;}
+.pane h4 {margin: 0 0 3px; font-size: 10px; letter-spacing: 1px; color: #0f3a6d; font-weight: normal;}
+.trow{display: flex; gap: 6px; font-size: 12px; line-height: 17px;}
+.trow .n{width: 20px; color: #7b8794; text-align: right;}
+.trow .v{flex:  1; text-align: right;}
+.trow.sel{background: #dce9f8;}
+.trow .lbl{width: 42px; color: #46525f;}
+.cellgrid{border-collapse: collapse; font-size: 11px;}
+.cellgrid td, .cellgrid th{border: 1px solid #c9d3de; padding: 1px 4px; min-width: 100px; text-align: right; height: 17px;}
+.cellgrid th{background: #e6ecf3; color: #24405e; font-weight: normal;  text-align: center;}
+.cellgrid td.sel{background: #dce9f8; outline: 2px solid  #17518f;}
+.bar{font-size: 10px; color: #46525f; padding: 3px 8px; background: #eef2f7; border-bottom: 1px solid #dbe2ea; letter-spacing: 1px;}
+.code { font-size: 11px; line-height: 15px; white-space: pre; padding: 4px 8px; }
+.code .out {color: #0d3f7a;}
+.code .err{color: #a32020;}
+.mono {font-family: "Courier New", monospace;}
+.trow .lbl.wide {width: 150px;}
+.tbl{max-width: 300px;}
+.tbl .trow .lbl { width: 110px; text-align: right;}
+.mat{ max-width: 340px;}
+.mat .trow .v { flex: none; width: 80px;}
+.mat .trow .lbl {width: 46px; text-align: left;}
+.list-narrow {max-width: 220px;}
+.mat .trow .v {text-align: center; width: 70px;}
+.mat .trow .lbl {width: 70px; text-align: center;}
