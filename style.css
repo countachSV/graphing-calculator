@@ -5,7 +5,7 @@ body{
     font-family: Arial, Helvetica, sans-serif;
     color: #e9ecf1;
     display: flex; 
-    justify-content: cecnter;
+    justify-content: center;
 }
 
 .casing{
@@ -13,11 +13,11 @@ body{
     max-width: 100%;
     background: #24272c;
     border: 1px solid #3a3f47;
-    padding: 12px 14 10px;
+    padding: 12px 14px 10px;
 }
 
 .brand{
-    display: felx;
+    display: flex;
     align-items: baseline;
     gap: 10px;
     padding: 0 2px 8px;
