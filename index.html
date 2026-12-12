@@ -1,15 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title> Cassio fx-CG50</title>
-        <link  rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <div class="casing">
-            <div class="brand"><span>CASIO</span><span class="model">fx-CG50</span><span class="series">GRAPHING CALCULATOR</span></div>
-            <div class="screen-frame">
-        </div>
-    </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casio fx-CG50</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="casing">
+  <div class="brand"><span>CASIO</span><span class="model">fx-CG50</span><span class="series">GRAPHING CALCULATOR</span></div>
+  <div class="screen-frame">
+    <div class="screen">
+      <div class="screen-top"><span id="screen-title">MAIN MENU</span><span id="screen-mode">DEG</span></div>
+      <div class="screen-body" id="screen-body"></div>
+      <div class="screen-soft" id="screen-soft"></div>
+    </div>
+  </div>
+  <div class="softkeys" id="softkeys"></div>
+  <div class="keypad">
+    <div class="row-sys" id="row-sys"></div> 
+    <div class="row-fn" id="row-fn"></div>
+    <div class="row-bottom">
+      <div class="numpad" id="numpad"></div>
+      <div class="sidepad">
+        <div class="arrows" id="arrows"></div>
+        <div class="exe-wrap" id="exe-wrap"></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>SHIFT + EXE = alpha letters on the keyboard</span><span>type on your keyboard too</span></div>
+</div>
+<script src="calc.js"></script>
+</body>
 </html>
