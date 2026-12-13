@@ -45,4 +45,69 @@ if (a !==0 && (a>=1e10 || a < 1e-4)) return v.toExponential(4).replace('e','E');
   return String(Math.round(v*1e6)/1e6);
 }
 function tokens_of(src){
+  let s = String(src).replace(/\s+/g, '');
+  let out = [];
+  let i = 0;
+  while (i < s.length) {
+    let c = s[i];
+    if (/[0-9.]/.test(c)) {
+      let j = i;
+      while (j < s.length && /[0-9.]/.test(s[j])) j++;
+      if ((s[j] === 'e' || s[j] === 'E') && /[0-9]/.test(s[j + 1] || '')) {
+        j++;
+        if (s[j] === '-' || s[j] === '+') j++;
+        while (j < s.length && /[0-9]/.test(s[j])) j++;
+      }
+      out.push({ t: 'num', v: parseFloat(s.slice(i, j)) });
+      i = j;
+    } else if (/[a-zA-Z]/.test(c)) {
+      let j = i;
+      while (j < s.length && /[a-zA-Z0-9]/.test(s[j])) j++;
+      out.push({ t: 'name', v: s.slice(i, j).toLowerCase() });
+      i = j;
+    } else {
+      let two = s.slice(i, i + 2);
+      if (two === '**') { out.push({ t: 'op', v: '^' }); i += 2; continue; }
+      out.push({ t: 'op', v: c });
+      i++;
+    }
+  }
+  return out;
 }
+
+function math_fail(kind){
+let e =new Error(kind || 'Syntax ERROR');
+e.math = true;
+return e;
+}
+
+function evaluate(src, env) {
+  env = env || {};
+  let tk = tokens_of(src);
+  let p = 0;
+  let peek = () => tk[p];
+  let eat = (v) => { if (tk[p] && tk[p].v === v) { p++; return true; } return false; };
+
+  function to_rad(x) { return angle === 'deg' ? x * Math.PI / 180 : x; }
+  function from_rad(x) { return angle === 'deg' ? x * 180 / Math.PI : x; }
+
+let funcs = {
+   sin: (x) => 
+   cos: (x) =>
+   tan: (x) =>
+   asin: (x) =>
+   acos: (x) =>
+   atan: (x) =>
+   sinh: Math.sinh
+   log: (x) => Math.log
+   ln: (x) =>
+   sqrt: (x) +>
+   abs:
+   exp:
+   round:
+   int:
+   floor:
+   ceil:
+   fact:
+  return r;}
+};
