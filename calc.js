@@ -92,22 +92,50 @@ function evaluate(src, env) {
   function from_rad(x) { return angle === 'deg' ? x * 180 / Math.PI : x; }
 
 let funcs = {
-   sin: (x) => 
-   cos: (x) =>
-   tan: (x) =>
-   asin: (x) =>
-   acos: (x) =>
-   atan: (x) =>
-   sinh: Math.sinh
-   log: (x) => Math.log
-   ln: (x) =>
-   sqrt: (x) +>
-   abs:
-   exp:
-   round:
-   int:
-   floor:
-   ceil:
-   fact:
-  return r;}
+    sin: (x) => Math.sin(to_rad(x)),
+    cos: (x) => Math.cos(to_rad(x)),
+    tan: (x) => Math.tan(to_rad(x)),
+    asin: (x) => from_rad(Math.asin(x)),
+    acos: (x) => from_rad(Math.acos(x)),
+    atan: (x) => from_rad(Math.atan(x)),
+    sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
+    log: (x) => Math.log10(x),
+    ln: (x) => Math.log(x),
+    sqrt: (x) => Math.sqrt(x),
+    abs: Math.abs,
+    exp: Math.exp,
+    round: Math.round,
+    int: Math.trunc,
+    floor: Math.floor,
+    ceil: Math.ceil,
+    fact: (x) => { let r = 1; for (let i = 2; i <= x; i++) r *= i; return r; }
 };
+
+function expr() {
+    let v = term();
+    for (;;) {
+      if (eat('+')) v = v + term();
+      else if (eat('-')) v = v - term();
+      else return v;
+    }
+}
+
+function term() {
+  let v = unary();
+  for (;;) {
+    if (eat('*')) v = v * unary();
+    else if (eat('/')) {
+      let d = unary();
+      if (d === 0) throw math_fail('Math ERROR');
+      v = v / d;
+    } else if (peek() && (peek().t === 'num' || peek().t === 'name' || peek().v === '(')) {
+      v = v * unary();
+    } else return v;
+  }
+}
+
+function unary(){
+  if (eat('-')) return -unary();
+  if (eat('+')) return unary();
+  return power();
+}
