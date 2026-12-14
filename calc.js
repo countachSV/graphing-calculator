@@ -139,3 +139,37 @@ function unary(){
   if (eat('+')) return unary();
   return power();
 }
+
+function power(){
+  let base = postfix();
+  if (eat('^')) {
+    let ex = unary();
+    let r = Math.pow(base, ex);
+    if (isNaN(r) && !isNaN(base) && !isNaN(ex)) throw math_fail('Math ERROR');
+    return r;
+  }
+  return base;
+}
+
+function postfix(){
+  let v = atom ();
+  for (;;) {
+    if (eat('!')) { v = funcs.fact(v);}
+    else if (peek() && peek().v === '%') {p++; v = v / 100;}
+    else return v; 
+  }
+}
+
+function atom(){
+  let t = peek();
+  if (!t) throw math_fail();
+  if (t.t === 'num') {p++; return t.v;}
+  if  (t.t === 'op' && t.v === '(')  {
+    p++;
+    let v = expr();
+    if (!eat(')')) throw math_fail();
+    return v;
+  }
+
+}
+
