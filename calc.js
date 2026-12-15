@@ -170,6 +170,86 @@ function atom(){
     if (!eat(')')) throw math_fail();
     return v;
   }
-
+if (t.t === 'name') {
+  p++;
+  let name = t.v;
+  if (eat('(')) {
+    let args = [];
+    if (!eat(')')) {
+      for (;;) {
+        args.push(expr());
+        if (eat(')')) break;
+        if (!eat(',')) throw math_fail();
+      }
+    }
+    if (funcs[name]) return funcs[name](...args);
+    if (name === 'max') return Math.max.apply(null, args);
+    if ( name === 'min') return Math.min.apply(null, args);
+    throw math_fail('Syntax ERROR');
+  }
+  if (name === 'pi') return Math.PI;
+  if (name === 'e') return Math.E;
+  if (name === 'ans') return ans;
+  if (name === 'theta') return env.theta || 0;
+  if (Object.prototype.hasOwnProperty.call(env, name)) return env[name];
+  if (Object.prototype.hasOwnProperty.call(vars, name)) return vars[name];
+  if (funcs[name]) return funcs [name] (expr_atom_value());
+  throw math_fail('Syntax ERROR');
+  }
+  throw math_fail();
 }
+
+function expr_atom_value(){
+  if (eat('(')) {let v =expr(); if (!eat(')')) 
+    throw math_fail(); return v;}
+  return unary;
+}
+
+let out = expr();
+if (p <tk.length) throw math_fail();
+return out;
+}
+
+function try_eval(src, env){
+  try {
+    return { ok: true, v: evaluate(src, env)};
+  } catch (e) {
+    return { ok: false, v: 0, msg: e.math ? e.message : 'Syntax ERROR'};
+  }
+}
+
+function field_start(text){
+  field = { text: text || '', pos: (text || '').length};
+}
+
+function field_ins(s){
+  if (!field) field_start('');
+  field.text = field.text.slice (0, field.pos) 
+  + s + field.text.slice(field.pos);
+  field.pos += s.length;
+}
+
+function field_bs(){
+  if (!field || field.pos === 0) return;
+  field.text = field.text.slice(0, field.pos -1) 
+  + field.text.slice(field.pos);
+  field.pos--;
+}
+
+function field_move(d){
+  if (!field) return;
+  field.pos = Math.max(0, Math.min(field.text.length, field.pos + d));
+}
+
+function field_html(){
+  let t = field ? field.text: '';
+  let p = field ? field.pos : 0;
+  return escape_html(t.slice(0, p)) + '<span class="caret"></span> ' + escape_html(t.slice(p));
+}
+
+function escape_html(s){
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function 
 
