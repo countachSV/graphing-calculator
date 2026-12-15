@@ -251,5 +251,23 @@ function escape_html(s){
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function 
+function make_canvas(){
+  let c = document.createElement('canvas');
+  c.className = 'screen-canvas';
+  body.appendChild(c);
+  let w = body.clientWidth || 600;
+  let h = body.clientHeight || 400;
+  let dpr = window.devicePixelRatio || 1;
+  c.width = Math.round(w * dpr);
+  c.height = Math.round(h * dpr);
+  let g =c.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return {c: c, g: g, w: w, h: h,};
+}
 
+function icon_svg(kind){
+ let head = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5">';
+ let mid = '';
+ if (kind === 'calc') mid = '<rect x="3" y="3" width="16" height="18"/> <path  d="M7 7h10M7 12h3m11 12h3M7 12h2M7 16h3M11 16h3M15 16h2"/>';
+ if (kind === 'stat') 
+}
