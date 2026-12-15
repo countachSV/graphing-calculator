@@ -202,7 +202,7 @@ if (t.t === 'name') {
 function expr_atom_value(){
   if (eat('(')) {let v =expr(); if (!eat(')')) 
     throw math_fail(); return v;}
-  return unary;
+  return unary();
 }
 
 let out = expr();
