@@ -357,13 +357,13 @@ function press(k){
     field_ins(letters[Number(k)]);
     shift_on = false;
     let b = document.querySelector('[data-key="shift"]');
-    if (b) b.classListremove('on');
+    if (b) b.classList.remove('on');
     refresh();
     return;
   }
   shift_on = false; 
-  let b = document.querySelector('[data-key="shift]');
-  if (b) b.classList.remomve('on');
+  let b = document.querySelector('[data-key="shift"]');
+  if (b) b.classList.remove('on');
   current.key(k);
   refresh();
 }
@@ -387,9 +387,9 @@ function make_run() {
       if (st.show_vars){
         let head = el('div', 'bar', 'VARIABLE MEMORY');
         body.appendChild(head);
-        ['a', 'b', 'c', 'd', 'and'].forEach((n) => {
+        ['a', 'b', 'c', 'd', 'ans'].forEach((n) => {
           let row = el('div', 'trow');
-          row.append.Child(el('span', 'v', fmt(n === 'ans' ? ans : vars[n])));
+          row.appendChild(el('span', 'v', fmt(n === 'ans' ? ans : vars[n])));
           body.appendChild(row);
         });
         return;
@@ -404,20 +404,19 @@ function make_run() {
         let b = el('div', 'line');
         b.appendChild(el('span', 'expr', ''));
         b.appendChild(el('span', 'res', h.res));
-        wrap.appendChild(el('span', 'res', h.res));
         wrap.appendChild(b);
       });
       let inp = el('div', 'inputline');
       inp.innerHTML = '<span>' + field_html() +
       '</span>';
       wrap.appendChild(inp);
-      body.appendChild(Wrap);
+      body.appendChild(wrap);
     },
     key(k){
       st.show_vars = false;
       if (k === 'exe') {
         let src = field? field.text:'';
-        
+
       }
     }
   }
