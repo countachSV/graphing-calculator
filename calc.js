@@ -449,6 +449,56 @@ function make_run() {
   };
   return app;
 }
-
 function make_stat(){
   let st = { data: [12, 15, 11, 18, 14, 9,], row: 0, view: 'data'};
+function calc() {
+    let d = st.data.slice().sort((x, y) => x - y);
+    let n = d.length;
+    if (!n) return null;
+    let sum = d.reduce((a, b) => a + b, 0);
+    let mean = sum / n;
+    let ss = d.reduce((a, b) => a + (b - mean) * (b - mean), 0);
+    let sd = n > 1 ? Math.sqrt(ss / (n - 1)) : 0;
+    let med = n % 2 ? d[(n - 1) / 2] : (d[n / 2 - 1] + d[n / 2]) / 2;
+    let q1 = d[Math.floor((n - 1) * 0.25)];
+    let q3 = d[Math.floor((n - 1) * 0.75)];
+    return {n: n, sum: sum, mean: mean, sd: sd, med: med, min: d[0], max: d[n - 1], q1: q1, q3: q3, sorted: d };
+  }
+   let app = {
+    name: 'STATISTICS',
+    soft: ['DATA', '1-VAR', 'HIST', 'DEL', 'CLR', ''],
+    open() { field_start('');},
+    draw() {
+       if (st.view === 'data') {
+        body.appendChild(el('div', 'bar', 'LIST 1  (' + st.data.length + ' values)'));
+        let list = el('div', 'pane list-narrow');
+        for (let i = 0; i < st.data.length; i++){
+          let row = el('div', 'trow' + ( i === st.row ? ' sel':''));
+          row.appendChild(el('span', 'n', String(i + 1)));
+          let v = (i === st.row && field && field.text !== '')
+          ? field_html() : fmt(st.data[i]);
+          let cell = el('span', 'v');
+          if (v.indexOf('<') >= 0) cell.innerHTML = v; else cell.textContent = v;
+          row.appendChild(cell);
+          list.appendChild(row);
+        }
+        body.appendChild(list);
+        return;
+      }
+      let s = calc();
+      if (!s) {body.appendChild(el('div','bar', 'NO DATA')); return;}
+      if (st.view === 'stats'){
+        body.appendChild(el('div', 'bar', '1-VAR RESULTS'));
+      let rows = [['n', s.n], ['sum', s.sum], ['mean', s.mean], ['median', s.med], ['sd', s.sd], ['min', s.min], ['q1', s.q1], ['q3', s.q3], ['max', s.max]];
+      let pane = el('div', 'pane');
+      rows.forEach((r) => {
+        let row = el('div', 'trow');
+        row.appendChild(el('span', 'lbl', r[0]));
+        row.appendChild(el('span', 'v', fmt(r[1])));
+        pane.appendChild(row);
+      });
+      body.appendChild(pane);
+      return;
+      }
+    }
+   }
