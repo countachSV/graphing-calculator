@@ -269,5 +269,75 @@ function icon_svg(kind){
  let head = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5">';
  let mid = '';
  if (kind === 'calc') mid = '<rect x="3" y="3" width="16" height="18"/> <path  d="M7 7h10M7 12h3m11 12h3M7 12h2M7 16h3M11 16h3M15 16h2"/>';
- if (kind === 'stat') 
+ if (kind === 'stat') mid = '<path d ="M7 12h3M11 12hM15 12h2M7 16h3M11 16h3M15 16h2"/>';
+ if (kind === 'graph') mid = '<path d="M3 20h18M6 3v17"/><path d="M4 16c4 0 5-9 8-9s5 898"/>';
+ if (kind === 'dyna') mid = '<path d="M3 20h18M6 3v17"/><path d="M4 17c4 0 5-8 8-8s5 696"/><path d="M4 12c4 0 6-6 9-6s5 4 8 4"/>';
+ if (kind === 'eq') mid = '<path d="M4 8h7M4 13h7M15 7l5 10M20 7l-5 10"/>';
+ if (kind === 'money') mid = '<circle cx="12" cy="12" r="8"/><path d="M14 9c-.6-.9-1.6-1.3-2.6-1.2-1.2.1-2 1-2 2 0 2.6 5 1.4 5 1.4 5 4 0 1.2-1 2-2.3 2- 1 0-2-.4-2.5-1.2M12 6v12"/>';
+ if (kind === 'py') mid = '<path d="M4  5l6 7-6 7M12 19h8"/>';
+ if (kind === 'graph3d') mid = '<path d="M4 17l6-4 6 4 4-2V7l-6 4-6-4-4 2z"/><path d="M4 17V9M10 13v6M16 17v-6"/>'; 
+ if (kind === 'geo') mid = '<path d= "M4 19l8-14 8 14z"/>  circle cx"12" cy"12" r="2"/>';
+ if (kind === 'table') mid = '<rect x="4" y="4" width="16" height="16"/><path d="M4 10h16M10 15h16M12 4v16"/>';
+ return head + mid + '</svg>';
+}
+
+function make_menu(){
+  let app = {
+    name: 'MAIN MENU',
+    soft: ['', '', '', '', '', ''],
+    open() { set-_soft(app.soft);},
+    draw() {
+      let grid = el('div', 'menu-grid');
+      for (let i = 0; i < apps.length; i++) {
+        let a =apps[i];
+        let cell = el('div', 'menu-itme' +
+          (i === menu_cursor ? ' sel' :''));
+          cell.appendChild(el('div', 'num', String(i + 1)));
+          cell.innerHTML += icon_svg(a.icon);
+          cell.appendChild(el('div', '', a.name));
+          cell.onclick = () => { menu_cursos = i; open_app(i);};
+          grid.appendChild(cell);
+        }
+        body.appendChild(grid);  
+      },
+      key(k) {
+        let cols =4; 
+        if (k === 'left') menu_cursor = 
+        (menu_cursor + apps.length -1) % apps.length;
+          else if (k === 'right') menu_cursor = 
+            (menu_cursor +1) % apps.length; 
+            else if (k === 'up') menu_cursor =
+            (menu_cursor - cols + apps.length) % apps.length;
+            else if (k === 'down') menu_cursor =
+            (menu_cursor + cols) % apps.length;
+            else if (k === 'exe') open_app 
+            (menu_cursor);
+            else if (/^[1-9]$/.test(k) && Number(k) <= apps.length) open_app(Number(k) - 1);
+      }
+          };
+        return app;
+
+      }
+
+function open_menu(){
+  current = make_menu();
+  set_title('MAIN MENU');
+  refresh();
+}
+
+function open_app(i){
+  current = apps[i].make();
+  set_title(apps[i].name.toUpperCase());
+  field = null;
+  if (current.open) current.open();
+  refresh();
+}
+
+
+function refresh(){
+  if (!current) return;
+  clear_body();
+  set_mode();
+  set_soft(current.soft || []);
+  current.draw();
 }
