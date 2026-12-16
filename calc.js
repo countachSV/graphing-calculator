@@ -416,8 +416,39 @@ function make_run() {
       st.show_vars = false;
       if (k === 'exe') {
         let src = field? field.text:'';
-
+        if (!src.trim()) {refresh(); return;}
+        let r = try_eval(src);
+        if (!r.ok){
+        st.hist.push({expr: src, res: r.msg });
+        } else {
+          ans = r.v;
+          st.hist.push({expr: src, res: fmt(r.v)});
+        }
+        field_start('');
+        st.scroll = 0;
+        return;
       }
+      if (k === 'del') {field_bs(); return;}
+      if (k === 'ac') {field_start(''); return;}
+      if (k === 'up') {st.scroll = Math.min(st.hist.length, st.scroll + 1); return;}
+      if (k === 'down') {st.scroll = Math.max (0, st.scroll - 1); return;}
+      if (k === 'left') {field_move (-1); return;}
+      if (k === 'right') {field_move(1); return;}
+      if (k === 'f1') { st.hist = []; return;}
+      if (k === 'f2') {angle = angle === 'deg' ? 'rad' : 'deg'; return;}
+      if (k === 'f3') {field_ins('ans'); return;}
+      if (k === 'f4') {st.show_vars = true; return;}
+      if (k === 'f5') {
+        vars.a = ans;
+        st.hist.push({expr: 'Ans -> A', res: fmt(ans) });
+        return;
+      }
+      let ch = key_chars(k);
+      if (ch) field_ins(ch);
     }
-  }
+  };
+  return app;
 }
+
+function make_stat(){
+  let st = { data: [12, 15, 11, 18, 14, 9,], row: 0, view: 'data'};
