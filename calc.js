@@ -285,17 +285,17 @@ function make_menu(){
   let app = {
     name: 'MAIN MENU',
     soft: ['', '', '', '', '', ''],
-    open() { set-_soft(app.soft);},
+    open() { set_soft(app.soft);},
     draw() {
       let grid = el('div', 'menu-grid');
       for (let i = 0; i < apps.length; i++) {
         let a =apps[i];
-        let cell = el('div', 'menu-itme' +
+        let cell = el('div', 'menu-item' +
           (i === menu_cursor ? ' sel' :''));
           cell.appendChild(el('div', 'num', String(i + 1)));
           cell.innerHTML += icon_svg(a.icon);
           cell.appendChild(el('div', '', a.name));
-          cell.onclick = () => { menu_cursos = i; open_app(i);};
+          cell.onclick = () => { menu_cursor = i; open_app(i);};
           grid.appendChild(cell);
         }
         body.appendChild(grid);  
