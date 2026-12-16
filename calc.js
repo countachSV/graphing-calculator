@@ -341,3 +341,84 @@ function refresh(){
   set_soft(current.soft || []);
   current.draw();
 }
+
+function press(k){
+  if (k === 'shift') {
+    shift_on = !shift_on;
+    let b = document.querySelector('[data-key="shift"]');
+    if (b) b.classList.toggle('on', shift_on); 
+    return;
+  }
+  if (k === 'menu') { shift_on = false; open_menu(); return;}
+  if (k === 'exit') { shift_on = false; open_menu(); return;}
+  if (!current) {open_menu(); return;}
+  if (shift_on && /^[0-9]$/.test(k)) { 
+    let letters = 'abcdefghij';
+    field_ins(letters[Number(k)]);
+    shift_on = false;
+    let b = document.querySelector('[data-key="shift"]');
+    if (b) b.classListremove('on');
+    refresh();
+    return;
+  }
+  shift_on = false; 
+  let b = document.querySelector('[data-key="shift]');
+  if (b) b.classList.remomve('on');
+  current.key(k);
+  refresh();
+}
+function key_chars(k){
+  let map = {
+    '0': '0', '1': '1', '2': '2', '3': '3', '4': '4', '5': '5', '6': '6', '7': '7', '8': '8', '9': '9', 
+    dot: '.', add: '+', sub: '-', mul: '*', div: '/', lp: '(', rp:')',
+    comma: ',',
+    pow: '^', x2: '^2', sqrt: 'sqrt(', log: 'log(', ln: 'ln(', exp10: 'e', neg: '-',
+    sin: 'sin(',cos: 'cos(', tan: 'tan(', ans: 'ans', frac: '/' };
+  return map[k];
+}
+function make_run() {
+  let st = {hist: [], scroll: 0,  show_vars: false};
+  let app = {
+    name: 'RUN-MATRIX',
+    soft: ['CLR', 'DEG/RAD', 'ANS', 'VAR', 'STO>A', ''],
+    open() { field_start('');},
+    draw() {
+      let wrap = el('div', 'lines');
+      if (st.show_vars){
+        let head = el('div', 'bar', 'VARIABLE MEMORY');
+        body.appendChild(head);
+        ['a', 'b', 'c', 'd', 'and'].forEach((n) => {
+          let row = el('div', 'trow');
+          row.append.Child(el('span', 'v', fmt(n === 'ans' ? ans : vars[n])));
+          body.appendChild(row);
+        });
+        return;
+      }
+      let max =6;
+      let start =  Math.max(0, st.hist.length - max - st.scroll); 
+      let slice = st.hist.slice(start, start + max);
+      slice.forEach((h) => {
+        let a = el('div', 'line');
+        a.appendChild(el('span', 'expr', h.expr));
+        wrap.appendChild(a)
+        let b = el('div', 'line');
+        b.appendChild(el('span', 'expr', ''));
+        b.appendChild(el('span', 'res', h.res));
+        wrap.appendChild(el('span', 'res', h.res));
+        wrap.appendChild(b);
+      });
+      let inp = el('div', 'inputline');
+      inp.innerHTML = '<span>' + field_html() +
+      '</span>';
+      wrap.appendChild(inp);
+      body.appendChild(Wrap);
+    },
+    key(k){
+      st.show_vars = false;
+      if (k === 'exe') {
+        let src = field? field.text:'';
+        
+      }
+    }
+  }
+}
