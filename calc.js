@@ -552,5 +552,9 @@ function calc() {
           }
         return; 
       }
+      if (k === 'f5') {st.data = []; st.row = 0; field_start(''); return;}
+      if (st.view !== 'data') return;
+      if (k === 'up') {st.row = Math.max(0, st.row -1); field_start (''); return;}
+      if (k === 'down') {st.row = Math.min(st.data.length, st.row + 1); field_start(''); return;}
    }
   }
