@@ -500,5 +500,57 @@ function calc() {
       body.appendChild(pane);
       return;
       }
-    }
+      let cv = make_canvas();
+      let g = cv.g, w = cv.w, h=cv.h;
+      g.fillStyle = '#f8fafc';
+      g.fillRect(0, 0, w, h);
+      let d = s.sorted;
+      let lo = s.min, hi = s.max;
+      let bins = Math.max(3, Math.min(8, Math.round(Math.sqrt(s.n))));
+      let width = (hi - lo) / bins || 1;
+      let counts = new Array(bins).fill(0);
+      d.forEach((v) =>{
+        let b = Math.floor((v - lo) / width);
+        if (b >= bins) b = bins -1;
+        counts[b] ++;  
+      });
+      let maxc = Math.max.apply(null, counts);
+      let pad = 30;
+      let base = h - 22;
+      let top = 32;
+      let bw = (w -pad*2) / bins;
+      g.strokeStyle = '#9fb0c4';
+      g.beginPath();
+      g.moveTo(pad, top -8);
+      g.lineTo(pad, base);
+      g.lineTo(w-8, base);
+      g.stroke();
+      counts.forEach((c, i) => {
+        let bh = (base - top) * (c / ( maxc || 1));
+        g.fillStyle = '#2f6fb5';
+        g.fillRect(pad + i * bw + 2, base - bh, bw - 4, bh);
+        g.fillStyle = '#33414f';
+        g.font = '10px Arial';
+        g.fillText (fmt(lo + i * width), pad + i * bw + 2, h-8);
+        g.fillText(String(c), pad + i * bw + 2, base - bh - 4);
+      });
+      g.fillStyle = '#0d3f7a';
+      g.font = '11px Arial';
+      g.fillText('HISTOGRAM n =' +  s.n, pad + 2, 16);
+    },
+    key(k) {
+      if (k === 'f1') {st.view = 'data'; field_start('');
+        return; }
+        if (k === 'f2') {st.view = 'stats'; field = null;
+        return; }
+        if (k === 'f3') {st.view = 'hist'; field = null;
+        return; }
+        if (k === 'f4') {
+          if (st.view === 'data' && st.data.length){ 
+            st.data.splice(st.row, 1);
+            st.row = Math.max(0, Math.min(st.row, st.data.length-1));
+          }
+        return; 
+      }
    }
+  }
