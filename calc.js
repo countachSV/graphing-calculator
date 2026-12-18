@@ -610,4 +610,39 @@ function make_sheet(){
     let app= {
       name: 'SPREADSHEET',
       soft: ['EDIT', 'CLEAR', 'SUM', 'AVG', 'SAVE', ''], 
+      open() {field_start(''); },
+      draw(){
+        let ref = cols[st.c] + (st.r + 1);
+        body.appendChild(el('div', 'bar', 'CELL' + ref + ' ' + (st.cells[ref] === undefined ? '': String(st.cells[ref]))));
+        let table = el('table', 'cellgrid');
+        let head = document.createElement('tr');
+
+        head.appendChild(document.createElement('th'));
+        cols.forEach((c) => {
+          let th= document.createElement('th'); th.textContent = c;
+          head.appendChild(th);
+        })
+        table.appendChild(head); for (let r = 0; r < rows_n; r++){ let tr = document.createElement('tr');
+          let th = document.createElement('th');
+          th.textContent = String (r +1);
+          tr.appendChild(th);
+          for (let c = 0; c < cols.length; c++){
+            let td = document.createElement('td');
+            let ref2 = cols[c] + (r + 1);
+            if (c === st.c && r === st.r) {
+              td.className = 'sel';
+              if (editing && field) { td.innerHTML = field_html(); }
+              else td.textContent = st.cells[ref2] === undefined ? '': String(st.cells[ref2]);
+            } else {
+              let raw = st.cells[ref2];
+              td.textContent = raw === undefined || raw === '' ? '' : (String(raw)[0] === '=' ? fmt(val(ref2)) : String(raw));
+
+            }
+            tr.appendChild(td);
+          }
+          table.appendChild(tr);
+        }
+        body.appendChild(table);
+      },
+      key(k)
     }
