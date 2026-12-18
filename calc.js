@@ -556,5 +556,58 @@ function calc() {
       if (st.view !== 'data') return;
       if (k === 'up') {st.row = Math.max(0, st.row -1); field_start (''); return;}
       if (k === 'down') {st.row = Math.min(st.data.length, st.row + 1); field_start(''); return;}
+      if (k === 'exe') {
+        let v = try_eval(field ? field.text: '');
+        if (v.ok) {
+          st.data[st.row] =v.v;
+          st.row = Math.min(st.data.length, st.row +1);
+        }
+        field_start('');
+        return;
+      }
+      if (k === 'del') {field_bs(); return;}
+      if (k === 'ac') {field_start(''); return;}
+      let ch = key_chars(k);
+      if (ch) field_ins(ch);
    }
-  }
+  };
+  return app;
+}
+
+function make_sheet(){
+  let cols = ['A', 'B', 'C', 'D', 'E'];
+  let rows_n = 10; 
+  let st = {cells: {A1: '12', A2: '8', A3: '15', A4:'=SUM(A1:A3)', B1: '7', B2: '=A1*2'}, c: 0, r: 0};
+  let editing = false;
+
+  function val(ref, seen){
+    seen = seen || {};
+    if (seen[ref]) return 0;
+    seen[ref] =1;
+    let raw = st.cells[ref];
+    if (raw === undefined || raw === '') return 0;
+    if (String(raw)[0] !== '=') {
+      let n = Number(raw);
+      return isNaN(n) ? 0 : n;
+    }
+    let f = String(raw).slice(1);
+    f = f.replace(/(sum|avg|average|min|max)\(([A-E][0-9]+):([A-E][0-9]+)\)/gi, (m, fn, a, b) => {
+      let list = [];
+      let c1 = cols.indexOf(a[0]), r1 = Number(a.slice(1));
+      let c2 = cols.indexOf(b[0]), r2 = Number(b.slice(1));
+      for (let c = Math.min(c1, c2); c<= Math.max(c1, c2); c++){
+        for (let r = Math.min(r1, r2); r<= Math.max(r1, r2); r++) list.push(val(cols[c]+r, seen));
+      }
+      if (fn.toLowerCase() === 'sum') return String(list.reduce((x, y) => x+y, 0));
+      if (fn.toLowerCase() === 'min') return String(Math.min.apply(null, list));
+      if (fn.toLowerCase() === 'max') return String(Math.max.apply(null, list));
+      return String(list.reduce((x,y) => x+y, 0) / (list.length || 1));
+    });
+    f = f.replace(/[A-E][0-9]+/g, (ref2) => String(val(ref2, seen)));
+    let r = try_eval(f);
+    return r.ok ? r.v: 0;
+    }
+    let app= {
+      name: 'SPREADSHEET',
+      soft: ['EDIT', 'CLEAR', 'SUM', 'AVG', 'SAVE', ''], 
+    }
