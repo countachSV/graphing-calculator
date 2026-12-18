@@ -672,3 +672,52 @@ function make_sheet(){
 };
   return app;
 }
+function make_note(){
+  let st = {strips: [{kind: 'text', text: 'eActivity 1'},  {kind: 'calc', text: '=2+3*4'}] };
+  let app = {
+    name: 'EACTIVITY',
+    soft: ['ADD', 'DEL', 'CLR', 'CALC', '', ''],
+    open() {field_start('');},
+    draw() {
+      body.appendChild(el('div', 'bar', 'EACTIVITY ' + st.strips.length + ' strips'));
+      let pane = el('div', 'pane');
+      st.strips.forEach((s) => {
+        if (s.kind === 'calc') {
+          let r = try_eval(s.text.replace(/^=/, ''));
+          let row = el('div', 'line');
+          row.appendChild(el('span', 'expr', s.text));
+          row.appendChild(el('span', 'res', r.ok? fmt (r.v) : r.msg));
+          pane.addenChild(row);
+        } else {
+          pane.appendChild(el('div', 'line', s.text));
+        }
+      });
+      let inp = el('div', 'inputline');
+      inp.innerHTML = '<span>' + field_html() + '</span>';
+      pane.appendChild(inp);
+      body.appendChild(pane);
+    },
+    key(k) {
+      if (k === 'exe') {
+        let t = field ? field.text : '';
+        if (t.trim()) {
+          if (t[0] === '=') st.strips.push({kind: 'calc', text: t});
+          else st.strips.push({ kind: 'text', text: t});
+        }
+        field_start('');
+        return;
+      }
+      if (k === 'del')
+      if (k === 'ac')
+      if (k === 'f1')
+      if (k === 'f2')
+      if (k === 'f3')
+      if (k === 'f4')
+        let ch =
+      if (ch)
+        else if
+    }
+  };
+  return app;
+}
+
