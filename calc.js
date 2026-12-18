@@ -669,9 +669,7 @@ function make_sheet(){
       field_ins(ch);
     }
   }
-};
-  return app;
-}
+}; return app; }
 function make_note(){
   let st = {strips: [{kind: 'text', text: 'eActivity 1'},  {kind: 'calc', text: '=2+3*4'}] };
   let app = {
@@ -687,7 +685,7 @@ function make_note(){
           let row = el('div', 'line');
           row.appendChild(el('span', 'expr', s.text));
           row.appendChild(el('span', 'res', r.ok? fmt (r.v) : r.msg));
-          pane.addenChild(row);
+          pane.appendChild(row);
         } else {
           pane.appendChild(el('div', 'line', s.text));
         }
@@ -703,21 +701,48 @@ function make_note(){
         if (t.trim()) {
           if (t[0] === '=') st.strips.push({kind: 'calc', text: t});
           else st.strips.push({ kind: 'text', text: t});
-        }
-        field_start('');
-        return;
+        } field_start(''); return;
       }
-      if (k === 'del')
-      if (k === 'ac')
-      if (k === 'f1')
-      if (k === 'f2')
-      if (k === 'f3')
-      if (k === 'f4')
-        let ch =
-      if (ch)
-        else if
+      if (k === 'del') {field_bs(); return;}
+      if (k === 'ac') { field_start(''); return;}
+      if (k === 'f1') {st.strips.push({kind: 'text', text: 'new strip'}); return;}
+      if (k === 'f2') {st.strips.pop(); return;}
+      if (k === 'f3') {st.strips = []; return;}
+      if (k === 'f4') {field_start('='); return;}
+        let ch = key_chars(k);
+      if (ch) field_ins(ch);
+        else if (k.length === 1 && /[a-z ]/.test(k)) field_ins(k);
     }
   };
   return app;
 }
+function nice_step(range, target){
+  let raw = range / target; 
+  let mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  let norm = raw / mag;
+  let mult = norm < 1.5 ? 1 : norm < 3 ? 2: norm < 7 ? 5 : 10;
+  return mult * mag;
+}
 
+function graph_frame(g, w, h, win){
+g.fillStyle = '#f8fafc';
+g.fillRect(0, 0, w, h);
+let sx = w / (win.xmax - win.xmax);
+let sy = h / (win.ymax - win.ymin);
+let px = (x) => (x - win.xmin) * sx;
+let py = (y) => h - (y - min.ymin) * sy;
+let stepx = nice_step(win.xmax - win.xmin, 8);
+let stepy = nice_step(win.ymax - win.ymin, 5);
+g.strokeStyle = '#dde5ee';
+g.lineWidth = 1;
+g.beginPath();
+for (let x = Math.ceil(win.xmin / stepx) * stepx; x <= win.xmax; x += stepx){
+  g.moveTo(0, py(y));
+  g.lineTo(w, py(y));
+}
+for (let y = Math.ceil)
+}
+
+function  graph_curve(g, w, h, win, src, color){
+
+}
