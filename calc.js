@@ -613,7 +613,7 @@ function make_sheet(){
       open() {field_start(''); },
       draw(){
         let ref = cols[st.c] + (st.r + 1);
-        body.appendChild(el('div', 'bar', 'CELL' + ref + ' ' + (st.cells[ref] === undefined ? '': String(st.cells[ref]))));
+        body.appendChild(el('div', 'bar', 'CELL ' + ref + '   ' + (st.cells[ref] === undefined ? '': String(st.cells[ref]))));
         let table = el('table', 'cellgrid');
         let head = document.createElement('tr');
 
@@ -644,5 +644,31 @@ function make_sheet(){
         }
         body.appendChild(table);
       },
-      key(k)
+      key(k) {
+        let ref = cols[st.c] + (st.r + 1); 
+        if (k === 'up') {st.r = Math.max(0, st.r -1); editing = false; field_start(''); return;}
+        if (k === 'down') {st.r = Math.min(rows_n -1, st.r + 1); editing = false; field_start(''); return;}
+        if (k === 'left') {st.c = Math.max(0, st.c - 1); editing = false; field_start(''); return;}
+        if (k === 'right') {st.c = Math.min(cols.length - 1, st.c + 1); editing = false; field_start(''); return;}
+        if (k === 'exe') { if (editing) {st.cells[ref] = field.text; editing = false; field_start(''); st.r = Math.min(rows_n -1, st.r +1); }
+                          else { editing = true; field_start(st.cells[ref] === undefined ? '' : String(st.cells[ref])); }
+        return;
+      }
+      if (k === 'ac' || k === 'f2') {st.cells[ref] = ''; editing = false; field_start(''); return;}
+      if (k === 'f1') { editing = true; field_start(st.cells[ref] === undefined ? '' : String(st.cells[ref])); return;}
+      if (k === 'f3') { editing = true; field_start('=SUM('); return;}
+      if (k === 'f4') {editing = true; field_start('=AVG('); return;}
+      if (k === 'del') 
+        { if (!editing) 
+          {st.cells[ref]= ''; return;} field_bs(); return;
     }
+    if (k === 'f5') {st.cells = {A1: '12', A2: '8', A3: '15', A4: '=SUM(A1:A3)', B1: '7', B2: '=A1*2'}; return;}
+    let ch = key_chars(k);
+    if (ch) {
+      if (!editing) {editing = true; field_start(''); }
+      field_ins(ch);
+    }
+  }
+};
+  return app;
+}
