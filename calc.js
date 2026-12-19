@@ -724,25 +724,57 @@ function nice_step(range, target){
   return mult * mag;
 }
 
-function graph_frame(g, w, h, win){
-g.fillStyle = '#f8fafc';
-g.fillRect(0, 0, w, h);
-let sx = w / (win.xmax - win.xmax);
-let sy = h / (win.ymax - win.ymin);
-let px = (x) => (x - win.xmin) * sx;
-let py = (y) => h - (y - min.ymin) * sy;
-let stepx = nice_step(win.xmax - win.xmin, 8);
-let stepy = nice_step(win.ymax - win.ymin, 5);
-g.strokeStyle = '#dde5ee';
-g.lineWidth = 1;
-g.beginPath();
-for (let x = Math.ceil(win.xmin / stepx) * stepx; x <= win.xmax; x += stepx){
-  g.moveTo(0, py(y));
-  g.lineTo(w, py(y));
+function kv(parentt,  a, b, lblcls){
+  let row = el('div', 'trow');
+  row.appendChild(el('span', lblcls || 'lbl', a));
+  row.appendChild(el('span', 'v', b));
+  parent.appendChild(row);
+  return row;
 }
-for (let y = Math.ceil)
+function input_line(prefix){
+  let inp = el('div', 'inputline');
+  inp.innerHTML =  '</span>' + (prefix ||  '') + field_html()  +'</span>';
+  return  inp;
 }
-
-function  graph_curve(g, w, h, win, src, color){
-
+function type_key(k, extra){
+  if (k === 'del') {field_bs(); return  true;}
+  if (k === 'ac')  {field_start(''); return true;}
+  if (k === 'left') {field_move(-1);  return true;}
+  if (k === 'right') {field_move(1); return true;}
+  let  ch =  key_chars(k);
+  if (ch) {field_ins(ch); return true;}
+  if (extra && k.length === 1 && extra.test(k)){ field_ins(k); return true;}
+  return false;
+}
+function graph_frame(g, w, h, win) {
+  g.fillStyle = '#f8fafc'; g.fillRect(0, 0, w, h);
+  let sx = w / (win.xmax - win.xmin), sy = h / (win.ymax - win.ymin);
+  let px = (x) => (x - win.xmin) * sx, py = (y) => h - (y - win.ymin) * sy;
+  let  stepx = nice_step(win.xmax  - win.xmin, 8), stepy  =   nice_step (win.ymax - win.ymin, 5);
+  let x0  = Math.ceil(win.xmin / stepx) * stepx, y0 =  Math.ceil(win.ymin / stepy) * stepy;
+  g.strokeStyle = '#dde5ee'; g.lineWidth = 1;
+  g.beginPath();
+  for (let x = x0;  x <= win.xmax; x += stepx) {
+    g.moveTo(px(x), 0); g.lineTo(px(x), h); }
+    for (let y = y0; y <= win.ymax; y+= stepy) {
+      g.moveTo(0,  py(y)); g.lineTo(w. py(y)); }
+      g.stroke();
+      g.strokeSyle = '#5a6b7d';
+      g.beginPath();
+      g.moveTo(0, py(0)); g.lineTo(w,  py(0));
+      g.moveTo(px(0), 0); g.lineTo(px(0),  h);
+      g.stroke();
+      g.fillStyle = '#5a6b7d'; g.font = '9px Arial';
+      for (let x =  x0;   x<= win.xmax;  x+= stepx){
+        if (Math.abs(x) < stepx / 2) continue;
+        f.fillText(fmt(x), px(x)+2, Math.min(h-2, Math.max(10, py(0) + 10)));
+  }
+  for  (let y = y0; y<= win.ymax; y    += stepy) {
+    if(Math.abs(y) <stepy / 2)   continue;
+    g.fillText(fmt(y), Math.min(w-22, Math.max(2, px(0) +3)), py(y) -2);
+  }
+  return {px: px, py: py, sx: sx, sy: sy};
+}
+function graph_curve(g, w, h, win, src, color){
+  
 }
