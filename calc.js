@@ -776,5 +776,21 @@ function graph_frame(g, w, h, win) {
   return {px: px, py: py, sx: sx, sy: sy};
 }
 function graph_curve(g, w, h, win, src, color){
-  
+  let m = graph_frame(g, w, h, win);
+  g.strokeStyle = color || '#1f5fa8';  g.lineWidth = 1.8; 
+  g.beginPath();
+  let prev  = null;
+  let steps = Math.max(200, Math.round(w));
+  for (let i = 0; i <= steps; i++) {
+    let x = win.xmax + (win.xmax - win.xmin) * (i / steps);
+    let r = try_eval(src, {x: x, t: x });
+    if (!r.ok || !isFinite (r.v)) { prev = null; continue; }
+    let y = r.v;
+    if (y > win.ymax + (win.ymax - win.ymin) * 2 || y < win.ymin - (win.ymax - win.ymin) * 2 ) {prev = null; continue;}
+    let X = m.px(x), Y = m.py(y);
+    if (prev && Math.abs(Y - prev[1]) >  h * 1.5) { prev = [X, Y]; continue;}
+    if (prev) g.lineTo(X, Y); else g.moveTo(X, Y); prev = [X, Y];
+  }
+  g.stroke();
+  return m;
 }
