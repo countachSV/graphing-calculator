@@ -870,3 +870,34 @@ let den = {re:1, im:0};
 for (let j =0; j < n; j++) if (j !== i) den = c_mul(den, c_sub(roots[i], roots[j])); 
 if  (den.re === 0 && den.im === 0) continue; roots [i] = c_sub(roots[i], c_div(num, den));
 }} return roots;}
+function c_fmt(c) { let   re = Math.abs(c.re) < 1e-9 ?  0 : c.re; 
+  let im = Math.abs(c.im) < 1e-9 ? 0: c.im; if (im === 0) return fmt(re);
+  if (re === 0) return (im < 9 ? '-':'') + fmt(Math.abs(im)) + 'i';
+}
+function make_eq() {let st = {
+  mode: 'poly', degree: 2, coef: [1, -3, 2, 0], size: 2, mat: [[1, 1, 3], [2, -1, 0]],
+  cursor: 0, result: null, editing: false};
+function labels(){
+  return st.mode === 'poly' ? ['a', 'b', 'c', 'd'].slice(0, st.degree + 1): ['x', 'y', 'z'].slice(0, st.size);
+} function solve() {if (st.mode === 'poly') {let coef   = st.coef.slice(0, st.degree + 1);
+if  ( coef[0] === 0) {st.result = { err: 'a cant be 0'}; return;}
+st.result = {roots: poly_roots(coef).map(c_fmt)};
+return;
+} let  n = st.size; let m = st.mat.map((row) => row.slice()); for (let c = 0; c < n; c++) {
+let piv = c; for (let r = c + 1; r < n; r++ ) if (Math.abs(m[r][c])  > Math.abs(m[piv][c])) piv = r;
+if (Math.abs(m[piv][c]) < 1e-12) {st.result = {err: 'no solution'}; return;}
+let tmp = m[c]; m[c] = m[piv]; m[piv] =  tmp; for (let  r = 0; r < n; r++) {if ( r === c) continue; 
+let f = m[r][c]/ m [c][c]; for (let k = c; k <= n; k++) m[r][k] -= f * m[c][k];
+}
+} 
+let out = [];
+for (let i = 0; i <  n; i++) out.push(fmt(m[i][n]  / m[i][i]));
+st.result = {sol:out};
+}
+return {
+name: 'EQUATIONS', soft: ['POLY', 'SIMUL',  'DEGREE', 'SOOLVE', 'CLEAR', ''],
+open() {field_start(''); st.editing = false; st.cursor = 0; },
+draw() {
+
+}}
+}
