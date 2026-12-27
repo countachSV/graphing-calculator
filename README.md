@@ -23,7 +23,7 @@ it is free to use and i will never put this behind a paywall
 
 5- Equations
 
-6- Table
+6- eActivity
 
 ## screenshots
 
