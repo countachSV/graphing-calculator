@@ -25,10 +25,8 @@ function clear_body() {
 
 function stop_anim(){
   if (timer) {clearInterval(timer); timer = null;}
-  if (timer2) {clearTimeout(timer2); timer2 = null;}
 }
 
-let timer2 = null;
 function set_soft(list){
   soft.innerHTML='';
   for (let i = 0; i < 6;i++) soft.appendChild(el('div','', list[i] || ''));
@@ -839,20 +837,36 @@ function make_graph(){
       let dx = (win.xmax  - win.xmin) *  0.12, dy = (win.ymax - win.ymin) * 0.12;
       let step =(win.xmax - win.xmin) / 60;
       if (k === 'f1') {st.editing =  true; field_start(st.expr); return;}
-      if (k === 'f2') 
-      if (k === 'f3')
-      if (k === 'f4')
-      if (k === 'f5')
-              if (st.trace) {
-      if (k === 'left')
-      if (k === 'right')
-      if (k === 'up')
-      if (k === 'down')
+      if (k === 'f2' || k === 'add') {zoom(0.8); return;} 
+      if (k === 'f3' || k === 'sub') {zoom(1.25); return;}
+      if (k === 'f4') {st.win = {xmin: -6.3, xmax: 6.3,  ymin: -3.2, ymax: 3.2}; return;}
+      if (k === 'f5') {st.trace = !st.trace; st.tx = (win.xmin +  win.xmax) / 2; return;}
+        if (st.trace) {
+      if (k === 'left') st.tx -= step;
+      if (k === 'right') st.tx += step;
+      if (k === 'up') st.tx += step * 5;
+      if (k === 'down') st.tx -= step * 5;
         return;
        }
-      if (k === 'left')
+      if (k === 'left') { win.xmin -= dx; win.xmax -= dx;}
+      if (k === 'right') {win.xmin += dx; win.xmax += dx;}
+      if (k === 'up')  {win.ymin += dy;  win.ymax += dy;}
+      if (k === 'down') {win.ymin -= dy; win.ymax -= dy;}
     }
-  }
+  };
 }
 
-
+function c_add(a,b) {return { re: a.re + b.re, im: a.im + b.im};}
+function c_sub(a,b) {return { re: a.re - b.re, im: a.im - b.im};}
+function c_mul(a,b) {return { re: a.re * b.re - a.im * b.im, im: a.re * b.im +   a.im * b.re};}
+function c_div(a,b)  { let d = b.re  * b.re + b.im * b.im; 
+  return {re: (a.re * b.re + a.im * b.im) / d, im: (a.im * b.re - a.re * b.im) / d};}
+function poly_roots(coef) {let n = coef.length -1; let a = coef.map ((c) => c / coef [0]);
+  let roots = []; for (let i = 0; i < n; i++) { let ang = 2 * Math.PI * i / n + 0.5;
+    roots.push ({re: 0.4 + Math.cos(ang), im: Math.sin(ang)});
+  } for (let it = 0; it < 300; it ++) { for (let i = 0;  i < n;  i++) {let num = {re: a [0], im:0};
+for (let k =1;  k <= n; k++) num = c_add(c_mul(num, roots[i]), {re: a[k], im: 0});
+let den = {re:1, im:0};
+for (let j =0; j < n; j++) if (j !== i) den = c_mul(den, c_sub(roots[i], roots[j])); 
+if  (den.re === 0 && den.im === 0) continue; roots [i] = c_sub(roots[i], c_div(num, den));
+}} return roots;}
