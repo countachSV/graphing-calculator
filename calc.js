@@ -794,3 +794,65 @@ function graph_curve(g, w, h, win, src, color){
   g.stroke();
   return m;
 }
+
+function make_graph(){
+  let st = {expr: 'x^2-3', win : {xmin : -6.3, xmax: 6.3, ymin: -3.2, ymax: 3.2}, editing: false, trace:false, tx: 0};
+  function zoom(f){
+    let w = st.win;
+    let cx = (w.xmin + w.xmax) / 2, cy = (w.ymin + w.ymax) / 2;
+    let rx = (w.xmax - w.xmin) * f  / 2, ry = (w.ymax = w.ymin) * f / 2;
+    st.win = {xmin : sx - rx, xmax: cx + rx, ymin: cy - ry, ymax: cy + ry};
+  }
+  return {
+    name: 'GRAPH', soft: ['EDIT', 'ZOOM+', 'ZOOM-', 'RESET', 'TRACE', ''],
+    open() {field_start(st.expr);},
+    draw() {if (st.editing) {
+      body.appendChild(el('div','bar', 'Y1 ='));
+      let pane = el('div', 'pane');
+      pane.appendChild(input_line('Y1 ='));
+      body.appendChild(pane);
+      return;
+    }
+    let cv = make_canvas(), g = cv.g,  w = cv.w, h = cv.h;
+    let m = graph_curve(g, w, h, st.win, st.expr);
+    g.fillStyle = '#f8fafc'; g.fillRect( 0, 0, w, 18); 
+    g.fillStyle = '#0d3f7a'; g.font = '11px Arial';
+    g.fillText('Y1 =' + st.expr, 6,  13);
+    if (!st.trace) return;
+    let r = try_eval(st.expr, {x: st.tx, t: st.tx });
+    let y = r.ok ? r.v : NaN;
+    g.strokeStyle = '#c04a1f'; g.beginPath();
+    g.moveTo (m.px(st.tx), 0); g.lineTo(m.px(st.tx), h);
+    g.stroke();
+    if(!isFinite(y)) requestAnimationFrame;
+    g.fillStyle = '#c04a1f'; g.beginPath();
+    g.arc(m.px(st.tx), m.py(y), 3, 0, 7); g.fill();
+    g.fillStyle = '0d3f7a'; g.fillText('X=' + fmt(st.tx) + ' Y=' + fmt(y), 6, h-8);
+    },
+    key(k){
+      if (st.editing) {
+        if (k === 'exe') { st.expr = field.text  || st.expr; st.editing = false; field= null; return;}
+        type_key(k, /[a-z]/);
+        return;
+      }
+      let win = st.win;
+      let dx = (win.xmax  - win.xmin) *  0.12, dy = (win.ymax - win.ymin) * 0.12;
+      let step =(win.xmax - win.xmin) / 60;
+      if (k === 'f1') {st.editing =  true; field_start(st.expr); return;}
+      if (k === 'f2') 
+      if (k === 'f3')
+      if (k === 'f4')
+      if (k === 'f5')
+              if (st.trace) {
+      if (k === 'left')
+      if (k === 'right')
+      if (k === 'up')
+      if (k === 'down')
+        return;
+       }
+      if (k === 'left')
+    }
+  }
+}
+
+
