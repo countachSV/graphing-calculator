@@ -299,7 +299,7 @@ function make_menu(){
         body.appendChild(grid);  
       },
       key(k) {
-        let cols =4; 
+        let cols = 3; 
         if (k === 'left') menu_cursor = 
         (menu_cursor + apps.length -1) % apps.length;
           else if (k === 'right') menu_cursor = 
@@ -780,7 +780,7 @@ function graph_curve(g, w, h, win, src, color){
   let prev  = null;
   let steps = Math.max(200, Math.round(w));
   for (let i = 0; i <= steps; i++) {
-    let x = win.min + (win.xmax - win.xmin) * (i / steps);
+    let x = win.xmin + (win.xmax - win.xmin) * (i / steps);
     let r = try_eval(src, {x: x, t: x });
     if (!r.ok || !isFinite (r.v)) { prev = null; continue; }
     let y = r.v;
@@ -899,7 +899,60 @@ return {
 name: 'EQUATIONS', soft: ['POLY', 'SIMUL',  'DEGREE', 'SOLVE', 'CLEAR', ''],
 open() {field_start(''); st.editing = false; st.cursor = 0; },
 draw() {
-  body.appendChild(el('div'))
+  body.appendChild(el('div', 'bar', st.mode === 'poly' ? 'POLYNOMIAL degree' + st.degree: 'SIMULTANEOUS' + st.size + 'unknowns'));
+ let pane = el('div', 'pane mat');
+      if (st.mode === 'poly') {
+        labels().forEach((lab, i) => {
+          let row = el('div', 'trow' + (i === st.cursor ? ' sel' : ''));
+          row.appendChild(el('span', 'lbl', lab + ' ='));
+          let cell = el('span', 'v');
+          if (i === st.cursor && st.editing) cell.innerHTML = field_html();
+          else cell.textContent = fmt(st.coef[i]);
+          row.appendChild(cell); pane.appendChild(row);
+        });
+      } else {
+        for (let r = 0; r < st.size; r++) {
+          let row = el('div', 'trow' + (r === st.cursor ? ' sel' : ''));
+          for (let c = 0; c< st.size; c++) {
+            let cell = el('span', 'v'); 
+          }
+        }
+      }
+    }
+  }
+}
 
-}}
+let apps = [
+  {name: 'Run matrix', icon: 'calc', make: make_run},
+  {name: 'Statistics', icon: 'stat', make: make_stat},
+  {name: 'spreadsheet', icon: 'sheet', make: make_sheet},
+  {name: 'Graph', icon: 'graph', make: make_graph},
+  {name: 'Equations', icon: 'eq', make: make_eq},
+  {name: 'eActivity', icon: 'note', make: make_note},
+];
+function key_button(k, label, cls){
+  let b = el('div', 'key' + (cls ? ' ' + cls : ''), label);
+  b.dataset.key = k;
+  b.onclick = () => press(k);
+  return b;
+}
+function build_keypad(){
+  let sys = document.getElementById('row-sys');
+  [['shift', 'SHIFT'],  ['optn', 'OPTN'], ['vars', 'VARS'], ['menu', 'MENU'] ['exit', 'EXIT'], ['ac', 'AC/ON', 'warn']]
+  .forEach((k) => sys.appendChild(key_button(k[0], k[1], k[2])));
+  let fn = document.getElementById('row-fn');
+  let fn_rows = [
+    [['x2', 'x\u00b2'], ['pow', 'x\u005e'], ['sqrt', '\u221a'], ['lp', '('], ['rp', ')']],
+    [['log', 'log'], ['ln', 'ln'], ['sin', 'sin'], ['cos', 'cos'], ['tan', 'tan']],
+    [['div', '\u00f7'], ['comma', ','],  ['frac', 'a b/c'], ['exp10', 'x10\u02e3'], ['ans', 'ANS']]
+  ];
+  fn_rows.forEach((r)  => r.forEach((k) => fn.appendChild(key_button(k[0], k[1]))));
+  let num = document.getElementById('numpad');
+  let num_rowa = [
+    ['7'], ['8'], ['9'], ['del', 'DEL', 'mid'],
+    ['4'], ['5'], ['6'], ['mul', '\u00d7'],
+    ['1'], ['2'], ['3'], ['add', '+'],
+    ['0'], ['dot', '.'], ['neg', '(-)'], ['sub', '\u2212']
+  ];
+  
 }
