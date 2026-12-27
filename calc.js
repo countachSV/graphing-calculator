@@ -722,7 +722,7 @@ function nice_step(range, target){
   return mult * mag;
 }
 
-function kv(parentt,  a, b, lblcls){
+function kv(parent,  a, b, lblcls){
   let row = el('div', 'trow');
   row.appendChild(el('span', lblcls || 'lbl', a));
   row.appendChild(el('span', 'v', b));
@@ -731,7 +731,7 @@ function kv(parentt,  a, b, lblcls){
 }
 function input_line(prefix){
   let inp = el('div', 'inputline');
-  inp.innerHTML =  '</span>' + (prefix ||  '') + field_html()  +'</span>';
+  inp.innerHTML =  '<span>' + (prefix ||  '') + field_html()  +'</span>';
   return  inp;
 }
 function type_key(k, extra){
@@ -757,7 +757,7 @@ function graph_frame(g, w, h, win) {
     for (let y = y0; y <= win.ymax; y+= stepy) {
       g.moveTo(0,  py(y)); g.lineTo(w. py(y)); }
       g.stroke();
-      g.strokeSyle = '#5a6b7d';
+      g.strokeStyle = '#5a6b7d';
       g.beginPath();
       g.moveTo(0, py(0)); g.lineTo(w,  py(0));
       g.moveTo(px(0), 0); g.lineTo(px(0),  h);
@@ -765,7 +765,7 @@ function graph_frame(g, w, h, win) {
       g.fillStyle = '#5a6b7d'; g.font = '9px Arial';
       for (let x =  x0;   x<= win.xmax;  x+= stepx){
         if (Math.abs(x) < stepx / 2) continue;
-        f.fillText(fmt(x), px(x)+2, Math.min(h-2, Math.max(10, py(0) + 10)));
+        g.fillText(fmt(x), px(x)+2, Math.min(h-2, Math.max(10, py(0) + 10)));
   }
   for  (let y = y0; y<= win.ymax; y    += stepy) {
     if(Math.abs(y) <stepy / 2)   continue;
@@ -780,7 +780,7 @@ function graph_curve(g, w, h, win, src, color){
   let prev  = null;
   let steps = Math.max(200, Math.round(w));
   for (let i = 0; i <= steps; i++) {
-    let x = win.xmax + (win.xmax - win.xmin) * (i / steps);
+    let x = win.min + (win.xmax - win.xmin) * (i / steps);
     let r = try_eval(src, {x: x, t: x });
     if (!r.ok || !isFinite (r.v)) { prev = null; continue; }
     let y = r.v;
@@ -798,8 +798,8 @@ function make_graph(){
   function zoom(f){
     let w = st.win;
     let cx = (w.xmin + w.xmax) / 2, cy = (w.ymin + w.ymax) / 2;
-    let rx = (w.xmax - w.xmin) * f  / 2, ry = (w.ymax = w.ymin) * f / 2;
-    st.win = {xmin : sx - rx, xmax: cx + rx, ymin: cy - ry, ymax: cy + ry};
+    let rx = (w.xmax - w.xmin) * f  / 2, ry = (w.ymax - w.ymin) * f / 2;
+    st.win = {xmin : cx - rx, xmax: cx + rx, ymin: cy - ry, ymax: cy + ry};
   }
   return {
     name: 'GRAPH', soft: ['EDIT', 'ZOOM+', 'ZOOM-', 'RESET', 'TRACE', ''],
@@ -822,10 +822,10 @@ function make_graph(){
     g.strokeStyle = '#c04a1f'; g.beginPath();
     g.moveTo (m.px(st.tx), 0); g.lineTo(m.px(st.tx), h);
     g.stroke();
-    if(!isFinite(y)) requestAnimationFrame;
+    if(!isFinite(y)) return;
     g.fillStyle = '#c04a1f'; g.beginPath();
     g.arc(m.px(st.tx), m.py(y), 3, 0, 7); g.fill();
-    g.fillStyle = '0d3f7a'; g.fillText('X=' + fmt(st.tx) + ' Y=' + fmt(y), 6, h-8);
+    g.fillStyle = '#0d3f7a'; g.fillText('X=' + fmt(st.tx) + ' Y=' + fmt(y), 6, h-8);
     },
     key(k){
       if (st.editing) {
@@ -872,7 +872,8 @@ if  (den.re === 0 && den.im === 0) continue; roots [i] = c_sub(roots[i], c_div(n
 }} return roots;}
 function c_fmt(c) { let   re = Math.abs(c.re) < 1e-9 ?  0 : c.re; 
   let im = Math.abs(c.im) < 1e-9 ? 0: c.im; if (im === 0) return fmt(re);
-  if (re === 0) return (im < 9 ? '-':'') + fmt(Math.abs(im)) + 'i';
+  if (re === 0) return (im < 0 ? '-':'') + fmt(Math.abs(im)) + 'i';
+  return fmt(re) + (im < 0 ? ' - ' : ' + ') + fmt(Math.abs(im)) + 'i';
 }
 function make_eq() {let st = {
   mode: 'poly', degree: 2, coef: [1, -3, 2, 0], size: 2, mat: [[1, 1, 3], [2, -1, 0]],
@@ -895,9 +896,10 @@ for (let i = 0; i <  n; i++) out.push(fmt(m[i][n]  / m[i][i]));
 st.result = {sol:out};
 }
 return {
-name: 'EQUATIONS', soft: ['POLY', 'SIMUL',  'DEGREE', 'SOOLVE', 'CLEAR', ''],
+name: 'EQUATIONS', soft: ['POLY', 'SIMUL',  'DEGREE', 'SOLVE', 'CLEAR', ''],
 open() {field_start(''); st.editing = false; st.cursor = 0; },
 draw() {
+  body.appendChild(el('div'))
 
 }}
 }
