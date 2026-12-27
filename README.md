@@ -8,7 +8,7 @@ it is free to use and i will never put this behind a paywall
 
 ## screenshots
 
-<img width="800" height="1600" alt="fx-CG50" src="https://github.com/user-attachments/assets/047637c7-50a2-4853-bd43-b62605a6cebe" />
+<img width="270" height="530" alt="fx-CG50" src="https://github.com/user-attachments/assets/047637c7-50a2-4853-bd43-b62605a6cebe" />
 
 ## How to use
 
