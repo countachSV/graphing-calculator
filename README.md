@@ -1,36 +1,31 @@
 # graphing-calculator
 In this project i will make a graphing calculator version "CASIO fx-CG50" which is highly used by IB students and ENG. BCEos uni students
 
+## Status Now
+
+for now i developed only 6 apps due to heavy  line code of the others, it might get updated in the future, so stay tuned ;)
+it is free to use and i will never put this behind a paywall
+
+## How to use
+
+1- you can use it from here (Fx CG-50)[] "the link will be added soon"
+2- you can download the files and open html with a browser  
+
 ## Features
 
 1- Run-Matrix
 
 2- Statistics
 
-3- eActivity
+3- Spreadsheet
 
-4- Spreadsheet
+4- Graph
 
-5- Graph
+5- Equations
 
-6- Dyna graph 
+6- Table
 
-7- Equations
+## screenshots
 
-8- financial
-
-9- Python
-
-10- 3D Graph
-
-11- Geometry 
-
-12- Table
-
-## How to run it
-
-it is in html so u can run it as a website using this link [will be provided soon]
-
-or download the 3 files into 1 folder and run the index.html using any browser
-
+## 
 
