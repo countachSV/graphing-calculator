@@ -6,6 +6,10 @@ In this project i will make a graphing calculator version "CASIO fx-CG50" which 
 for now i developed only 6 apps due to heavy  line code of the others, it might get updated in the future, so stay tuned ;)
 it is free to use and i will never put this behind a paywall
 
+## screenshots
+
+<img width="800" height="1600" alt="fx-CG50" src="https://github.com/user-attachments/assets/047637c7-50a2-4853-bd43-b62605a6cebe" />
+
 ## How to use
 
 1- you can use it from here (Fx CG-50)[] "the link will be added soon"
@@ -25,7 +29,5 @@ it is free to use and i will never put this behind a paywall
 
 6- eActivity
 
-## screenshots
 
-## 
 
