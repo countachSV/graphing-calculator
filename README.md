@@ -15,7 +15,7 @@ it is free to use and i will never put this behind a paywall
 
 ## How to use
 
-1- you can use it from here (Fx CG-50)[] "the link will be added soon"
+1- you can use it from here (Fx CG-50)[https://countachsv.github.io/graphing-calculator/]
 2- you can download the files and open html with a browser  
 
 ## Features
