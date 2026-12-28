@@ -286,6 +286,8 @@ function make_menu(){
     open() { set_soft(app.soft);},
     draw() {
       let grid = el('div', 'menu-grid');
+      grid.style.gridTemplateColumns = 'repeat(3, 1fr)';
+      grid.style.gridTemplateRows = 'repeat(2, 1fr)';
       for (let i = 0; i < apps.length; i++) {
         let a =apps[i];
         let cell = el('div', 'menu-item' +
@@ -910,18 +912,60 @@ draw() {
           else cell.textContent = fmt(st.coef[i]);
           row.appendChild(cell); pane.appendChild(row);
         });
-      } else {
+     } else {
         for (let r = 0; r < st.size; r++) {
           let row = el('div', 'trow' + (r === st.cursor ? ' sel' : ''));
-          for (let c = 0; c< st.size; c++) {
-            let cell = el('span', 'v'); 
+          for (let c = 0; c < st.size; c++) {
+            let cell = el('span', 'v');
+            if (r === st.cursor && c === st.cursor && st.editing) cell.innerHTML = field_html();
+            else cell.textContent = fmt(st.mat[r][c]) + (c < st.size - 1 ? '  ' : '');
+            row.appendChild(cell);
           }
+          row.appendChild(el('span', 'lbl', '| ' + fmt(st.mat[r][st.size]))); pane.appendChild(row);
         }
       }
+      body.appendChild(pane);
+      if (!st.result) return;
+      body.appendChild(el('div', 'bar', 'RESULT'));
+      if (st.result.err) { body.appendChild(el('div', 'pane', st.result.err)); return; }
+      let p2 = el('div', 'pane');
+      if (st.result.roots) st.result.roots.forEach((r, i) => kv(p2, 'x' + (i + 1) + ' =', r));
+      else ['x', 'y', 'z'].slice(0, st.size).forEach((n, i) => kv(p2, n + ' =', st.result.sol[i]));
+      body.appendChild(p2);},
+    key(k) {
+      if (st.editing) {
+        if (k === 'exe') {
+          let v = try_eval(field.text);
+          if (v.ok) {
+            if (st.mode === 'poly') st.coef[st.cursor] = v.v;
+            else st.mat[st.cursor][st.cursor] = v.v;
+            st.cursor = Math.min(labels().length - 1, st.cursor + 1);
+          }
+          st.editing = false; st.result = null;
+          field_start('');
+          return; }
+        type_key(k, /[a-z]/);
+        return;  }
+      if (k === 'f1') { st.mode = 'poly'; st.cursor = 0; st.result = null; return; }
+      if (k === 'f2') { st.mode = 'sim'; st.cursor = 0; st.result = null; return; }
+      if (k === 'f3') {
+        if (st.mode === 'poly') st.degree = st.degree === 2 ? 3 : 2;else { st.size = st.size === 2 ? 3 : 2; st.mat = [[1, 1, 3], [2, -1, 0], [0, 1, 2]]; }
+        st.cursor = 0; st.result = null;
+        return;  }
+      if (k === 'f4') { solve(); return; }
+      if (k === 'f5') { st.coef = [1, 0, 0, 0]; st.mat = [[1, 1, 3], [2, -1, 0], [0, 1, 2]]; st.result = null; return; }
+      if (k === 'up') { st.cursor = Math.max(0, st.cursor - 1); return; }
+      if (k === 'down') { st.cursor = Math.min(labels().length - 1, st.cursor + 1); return; }
+      if (k === 'exe' || k === 'right') {
+        st.editing = true;
+        field_start(st.mode === 'poly' ? String(st.coef[st.cursor]) : String(st.mat[st.cursor][st.cursor]));
+        return; }
+      if (k === 'del') { st.editing = true; field_start(''); return; }
+      let ch = key_chars(k);
+      if (ch) { st.editing = true; field_start(''); field_ins(ch); }
     }
-  }
+  };
 }
-
 let apps = [
   {name: 'Run matrix', icon: 'calc', make: make_run},
   {name: 'Statistics', icon: 'stat', make: make_stat},
@@ -938,7 +982,7 @@ function key_button(k, label, cls){
 }
 function build_keypad(){
   let sys = document.getElementById('row-sys');
-  [['shift', 'SHIFT'],  ['optn', 'OPTN'], ['vars', 'VARS'], ['menu', 'MENU'] ['exit', 'EXIT'], ['ac', 'AC/ON', 'warn']]
+  [['shift', 'SHIFT'],  ['optn', 'OPTN'], ['vars', 'VARS'], ['menu', 'MENU'], ['exit', 'EXIT'], ['ac', 'AC/ON', 'warn']]
   .forEach((k) => sys.appendChild(key_button(k[0], k[1], k[2])));
   let fn = document.getElementById('row-fn');
   let fn_rows = [
@@ -948,11 +992,44 @@ function build_keypad(){
   ];
   fn_rows.forEach((r)  => r.forEach((k) => fn.appendChild(key_button(k[0], k[1]))));
   let num = document.getElementById('numpad');
-  let num_rowa = [
+  let num_rows = [
     ['7'], ['8'], ['9'], ['del', 'DEL', 'mid'],
     ['4'], ['5'], ['6'], ['mul', '\u00d7'],
     ['1'], ['2'], ['3'], ['add', '+'],
     ['0'], ['dot', '.'], ['neg', '(-)'], ['sub', '\u2212']
   ];
-  
+  num_rows.forEach((k) => num.appendChild(key_button(k[0], k[1] || k[0], k[2])));
+  let ar = document.getElementById('arrows');
+  [[null], ['up', '\u25b2'], [null], ['left', '\u25c0'], [null],  ['right', '\u25b6'], [null], ['down', '\u25bc'], [null]]
+.forEach((k) => ar.appendChild(k[0] ? key_button(k[0], k[1])  : el('div', 'key blank', '')));
+document.getElementById('exe-wrap').appendChild(key_button('exe','EXE','accent'));
+let sk = document.getElementById('softkeys');
+for (let i = 1; i <=6; i++)
+  sk.appendChild(key_button('f' + i, 'F' + i));
 }
+document.addEventListener('keydown', (e) => {
+let k = e.key;
+let fixed = {
+  Enter: 'exe', Backspace: 'del', Escape: 'exit', Tab: 'tab', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft:'left', ArrowRight: 'right'
+};
+if (fixed[k]) {e.preventDefault(); press(fixed[k]); return;}
+if (/^F[1-6]$/.test(k)) {e.preventDefault(); press(k.toLowerCase()); return;}
+if (k === ' ') {
+  e.preventDefault();
+  if (field) {field_ins(' '); refresh(); }
+  return;
+}
+if (k === '=') {
+  if (current && current.name === 'PYTHON')
+    field_ins('=');
+  else press('exe');
+  refresh();
+  return;
+}
+let map = { '+': 'add', '-': 'sub', '*': 'mul', '/': 'div', '^': 'pow', '(':'lp',')': 'rp', '.': 'dot', ',': 'comma'};
+if (map[k]) {e.preventDefault(); press(map[k]); return;}
+if (/^[0-9]$/.test(k)){e.preventDefault(); press(k); return;}
+if (/^[a-zA-Z]$/.test(k) && field) {field_ins(k.toLowerCase()); refresh();}
+});
+build_keypad(); open_menu();
+set_mode();
