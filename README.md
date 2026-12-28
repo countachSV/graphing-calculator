@@ -11,6 +11,7 @@ it is free to use and i will never put this behind a paywall
 <img width="270" height="500" alt="fx-CG50" src="https://github.com/user-attachments/assets/047637c7-50a2-4853-bd43-b62605a6cebe" />
 <img width="270" height="500" alt="fx-CG50(1)" src="https://github.com/user-attachments/assets/92dc3ebc-343a-4b9b-a4dc-23da48fef973" />
 <img width="270" height="500" alt="fx-CG50(2)" src="https://github.com/user-attachments/assets/47e1939a-1f11-4d4c-ab47-cc25f1658358" />
+<img width="270" height="500" alt="fx-CG50(3)" src="https://github.com/user-attachments/assets/c0970879-be2c-4ca6-a21c-af3716882cb7" />
 
 ## How to use
 
