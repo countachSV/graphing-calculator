@@ -9,8 +9,6 @@ let ans = 0;
 let vars = {a: 0, b: 0, c: 0, d: 0};
 let shift_on = false;
 let field = null;
-let timer = null;
-
 function el(tag, cls, txt){
       let e = document.createElement(tag);
     if(cls) e.className = cls;
@@ -19,19 +17,12 @@ function el(tag, cls, txt){
 }
 
 function clear_body() {
-  stop_anim();
   body.innerHTML = '';
 }
-
-function stop_anim(){
-  if (timer) {clearInterval(timer); timer = null;}
-}
-
 function set_soft(list){
   soft.innerHTML='';
   for (let i = 0; i < 6;i++) soft.appendChild(el('div','', list[i] || ''));
 }
-
 function set_title(t) {title_el.textContent = t;}
 function set_mode(){
   mode_el.textContent = angle === 'deg' ? 'DEG' : 'RAD';}
@@ -267,15 +258,11 @@ function icon_svg(kind){
  let head = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5">';
  let mid = '';
  if (kind === 'calc') mid = '<rect x="3" y="3" width="16" height="18"/> <path  d="M7 7h10M7 12h3m11 12h3M7 12h2M7 16h3M11 16h3M15 16h2"/>';
- if (kind === 'stat') mid = '<path d ="M7 12h3M11 12hM15 12h2M7 16h3M11 16h3M15 16h2"/>';
+ if (kind === 'stat') mid = '<path d="M4 20h16"/><path d="M7 20V11M11 20V6M15 20V14M19 20V9"/>';
  if (kind === 'graph') mid = '<path d="M3 20h18M6 3v17"/><path d="M4 16c4 0 5-9 8-9s5 898"/>';
- if (kind === 'dyna') mid = '<path d="M3 20h18M6 3v17"/><path d="M4 17c4 0 5-8 8-8s5 696"/><path d="M4 12c4 0 6-6 9-6s5 4 8 4"/>';
  if (kind === 'eq') mid = '<path d="M4 8h7M4 13h7M15 7l5 10M20 7l-5 10"/>';
- if (kind === 'money') mid = '<circle cx="12" cy="12" r="8"/><path d="M14 9c-.6-.9-1.6-1.3-2.6-1.2-1.2.1-2 1-2 2 0 2.6 5 1.4 5 1.4 5 4 0 1.2-1 2-2.3 2- 1 0-2-.4-2.5-1.2M12 6v12"/>';
- if (kind === 'py') mid = '<path d="M4  5l6 7-6 7M12 19h8"/>';
- if (kind === 'graph3d') mid = '<path d="M4 17l6-4 6 4 4-2V7l-6 4-6-4-4 2z"/><path d="M4 17V9M10 13v6M16 17v-6"/>'; 
- if (kind === 'geo') mid = '<path d= "M4 19l8-14 8 14z"/>  circle cx"12" cy"12" r="2"/>';
- if (kind === 'table') mid = '<rect x="4" y="4" width="16" height="16"/><path d="M4 10h16M10 15h16M12 4v16"/>';
+ if (kind === 'sheet') mid = '<rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/>';
+ if (kind === 'note') mid = '<rect x="5" y="3" width="14" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/>';
  return head + mid + '</svg>';
 }
 
@@ -757,11 +744,11 @@ function graph_frame(g, w, h, win) {
   for (let x = x0;  x <= win.xmax; x += stepx) {
     g.moveTo(px(x), 0); g.lineTo(px(x), h); }
     for (let y = y0; y <= win.ymax; y+= stepy) {
-      g.moveTo(0,  py(y)); g.lineTo(w. py(y)); }
+       g.moveTo(0,  py(y)); g.lineTo(w, py(y)); }
       g.stroke();
       g.strokeStyle = '#5a6b7d';
       g.beginPath();
-      g.moveTo(0, py(0)); g.lineTo(w,  py(0));
+      g.moveTo(0, py(0)); g.lineTo(w, py(0));
       g.moveTo(px(0), 0); g.lineTo(px(0),  h);
       g.stroke();
       g.fillStyle = '#5a6b7d'; g.font = '9px Arial';
