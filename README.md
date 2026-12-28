@@ -33,5 +33,20 @@ it is free to use and i will never put this behind a paywall
 
 6- eActivity
 
+you can type all of the functions straight up from your keyboard as well
+
+## how it works 
+
+run matrix: is like a basic cal. write an expression and press EXE to solve it, history sits and ANS calls the last answer type and F2 switches between RAD/DEG
+
+Statistics: is a list of numbers you can edit F2 gives n, sum, mean, median, sd, min, q1, q3 and max and F3 draws a histogram.
+
+Spreadsheet: is columns A to E and ten rows, a cell starting with = is a formula: =SUM(A1:A3), =AVG, =MIN, =MAX, or a reference like =A1*2
+
+Graph: Y1 in terms of x. EDIT changes the expression, ZOOM+ and ZOOM- scale it, RESET restores the window, TRACE walks the curve and shows X and Y
+
+Equations: POLY solves a quadratic or cubic including complex roots and SIMUL solves two or three linear equations
+
+eActivity: text strips and = strips that get calculated
 
 
